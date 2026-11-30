@@ -73,7 +73,7 @@ pnpm test:e2e:db
 - Portable Docker image build/start/readiness is locally proven; image push and
   provider-specific hosting checks remain deployment-platform responsibilities.
 - `pnpm boilerplate:init --skip-install` removes the copied source lockfile.
-  Run `corepack pnpm install` in the generated project before using
+  Run `pnpm install` in the generated project before using
   `--frozen-lockfile`. Clean installs resolve the auth runtime at the pinned
   schema-compatible version.
 

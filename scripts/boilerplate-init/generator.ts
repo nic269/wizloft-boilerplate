@@ -397,16 +397,16 @@ ${selectedApps.map((app) => `- \`apps/${app}\``).join("\n")}
 ## Setup
 
 \`\`\`bash
-corepack pnpm install
+pnpm install
 cp .env.example .env
 docker compose up -d postgres
-corepack pnpm db:generate
-corepack pnpm db:migrate:deploy
-corepack pnpm db:seed
-corepack pnpm dev
+pnpm db:generate
+pnpm db:migrate:deploy
+pnpm db:seed
+pnpm dev
 \`\`\`
 
-Run \`corepack pnpm release:check\` before release.
+Run \`pnpm release:check\` before release.
 `;
 
 const generatedSpec = (
