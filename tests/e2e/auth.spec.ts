@@ -1,15 +1,16 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { prisma } from "../../packages/database/src/client";
 import { createTestSuffix, E2E_PASSWORD, signUp } from "./support/user-flows";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3002";
 const RESET_SUBJECT_PREFIX = "Reset your ";
-const SIGN_IN_URL_PATTERN = /\/sign-in$/;
-const DASHBOARD_SIGN_IN_URL_PATTERN = /\/sign-in\?callbackUrl=%2Fdashboard$/;
-const VERIFICATION_URL_PATTERN = /\/verify-email\?/;
-const WEB_URL_PATTERN = /https?:\/\/\S+/;
+const SIGN_IN_URL_PATTERN = /\/sign-in$/u;
+const DASHBOARD_SIGN_IN_URL_PATTERN = /\/sign-in\?callbackUrl=%2Fdashboard$/u;
+const VERIFICATION_URL_PATTERN = /\/verify-email\?/u;
+const WEB_URL_PATTERN = /https?:\/\/\S+/u;
 const outboxDirectory = resolve(
   "apps/api",
   process.env.MAIL_OUTBOX_DIR ?? ".data/mail"

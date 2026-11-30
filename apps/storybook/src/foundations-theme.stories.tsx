@@ -7,17 +7,17 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@repo/design-system/components/ui/dialog";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 function ThemeContract() {
   return (
-    <main className="flex min-h-screen flex-col gap-4 bg-background p-4 font-sans text-foreground">
+    <main className="bg-background text-foreground flex min-h-screen flex-col gap-4 p-4 font-sans">
       <h1 className="text-xl">Theme contract</h1>
       <p>
         Colors, fonts, spacing, radius and shadows share the same theme root.
       </p>
       <div
-        className="rounded-lg bg-card p-4 text-card-foreground shadow-sm"
+        className="bg-card text-card-foreground rounded-lg p-4 shadow-sm"
         data-testid="theme-card"
       >
         Tiếng Việt · Typography and density

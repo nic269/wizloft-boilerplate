@@ -12,9 +12,9 @@ export const EmptyState = ({
 }) => (
   <Card>
     <CardContent className="flex min-h-48 flex-col items-center justify-center gap-3 p-8 text-center">
-      <h2 className="font-semibold text-lg">{title}</h2>
+      <h2 className="text-lg font-semibold">{title}</h2>
       {description ? (
-        <p className="max-w-md text-muted-foreground text-sm">{description}</p>
+        <p className="text-muted-foreground max-w-md text-sm">{description}</p>
       ) : null}
       {action}
     </CardContent>

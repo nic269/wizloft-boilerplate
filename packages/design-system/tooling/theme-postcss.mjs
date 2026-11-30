@@ -20,7 +20,7 @@ const extensionDefaults = parseTheme(`
 }
 `);
 
-const quotedPath = /^(["'])(.+)\1$/;
+const quotedPath = /^(["'])(.+)\1$/u;
 
 export default function themePlugin(options = {}) {
   return {

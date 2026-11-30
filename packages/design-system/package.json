@@ -21,8 +21,8 @@
     "check-types": "tsc --noEmit",
     "gen-components": "pnpm dlx shadcn@latest add",
     "test": "vitest run tooling",
-    "test:unit": "vitest run tooling",
-    "test:integration": "echo 'no integration tests for @repo/design-system'"
+    "test:integration": "echo 'no integration tests for @repo/design-system'",
+    "test:unit": "vitest run tooling"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

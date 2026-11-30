@@ -27,8 +27,32 @@ export const statusSchema = z.object({
   time: z.iso.datetime(),
 });
 
-const health = apiContract.route({ method: "GET", operationId: "health.get.rest", path: "/health", summary: "Health check" }).input(emptyInputSchema).output(okSchema);
-const ready = apiContract.route({ method: "GET", operationId: "ready.get.rest", path: "/ready", summary: "Readiness check" }).input(emptyInputSchema).output(readySchema);
-const status = apiContract.route({ method: "GET", operationId: "status.get.rest", path: "/status", summary: "Service status" }).input(emptyInputSchema).output(statusSchema);
+const health = apiContract
+  .route({
+    method: "GET",
+    operationId: "health.get.rest",
+    path: "/health",
+    summary: "Health check",
+  })
+  .input(emptyInputSchema)
+  .output(okSchema);
+const ready = apiContract
+  .route({
+    method: "GET",
+    operationId: "ready.get.rest",
+    path: "/ready",
+    summary: "Readiness check",
+  })
+  .input(emptyInputSchema)
+  .output(readySchema);
+const status = apiContract
+  .route({
+    method: "GET",
+    operationId: "status.get.rest",
+    path: "/status",
+    summary: "Service status",
+  })
+  .input(emptyInputSchema)
+  .output(statusSchema);
 
 export const healthContract = { health, ready, status };

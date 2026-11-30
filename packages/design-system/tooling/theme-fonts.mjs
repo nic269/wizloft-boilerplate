@@ -44,7 +44,7 @@ export function themeFontImports(theme, registeredFonts = []) {
       const first = postcss.list
         .comma(stack)[0]
         .trim()
-        .replace(/^["']|["']$/g, "");
+        .replace(/^["']|["']$/gu, "");
       if (registered.has(first.toLowerCase())) {
         continue;
       }
@@ -69,7 +69,7 @@ export function themeFontImports(theme, registeredFonts = []) {
 }
 
 const fontCssCache = new Map();
-const fontUrl = /^url\("(.+)"\)$/;
+const fontUrl = /^url\("(.+)"\)$/u;
 
 async function fetchFontCss(url) {
   const response = await fetch(url, {

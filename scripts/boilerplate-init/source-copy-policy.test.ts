@@ -32,15 +32,14 @@ describe("source copy policy", () => {
     );
   });
 
-  it.each([
-    ".env.example",
-    "packages/auth/.env.test.example",
-    "db/seed.sql",
-  ])("retains source contracts: %s", (entry) => {
-    expect(sourcePathAllowed({ entry, remove: [], sourceExcludes: [] })).toBe(
-      true
-    );
-  });
+  it.each([".env.example", "packages/auth/.env.test.example", "db/seed.sql"])(
+    "retains source contracts: %s",
+    (entry) => {
+      expect(sourcePathAllowed({ entry, remove: [], sourceExcludes: [] })).toBe(
+        true
+      );
+    }
+  );
 
   it("rejects selected symlinks but ignores excluded symlinks", async () => {
     const root = await mkdtemp(join(tmpdir(), "copy-policy-"));

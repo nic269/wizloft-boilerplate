@@ -9,7 +9,7 @@ import {
   Home,
   Settings,
 } from "@repo/design-system";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
   parameters: {
@@ -49,7 +49,7 @@ export const IdentityWorkspace: StoryObj<typeof meta> = {
               <CardDescription>Current identity status.</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="font-semibold text-lg">{value}</p>
+              <p className="text-lg font-semibold">{value}</p>
             </CardContent>
           </Card>
         ))}

@@ -1,12 +1,12 @@
 import { DesignSystemProvider } from "@repo/design-system";
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/nextjs-vite";
 import "./styles.css";
 
 const preview: Preview = {
   decorators: [
     (Story) => (
       <DesignSystemProvider defaultTheme="light" enableSystem={false}>
-        <div className="min-h-screen bg-background p-4 text-foreground">
+        <div className="bg-background text-foreground min-h-screen p-4">
           <Story />
         </div>
       </DesignSystemProvider>
@@ -15,8 +15,8 @@ const preview: Preview = {
   parameters: {
     controls: {
       matchers: {
-        color: /(background|color)$/i,
-        date: /Date$/i,
+        color: /(background|color)$/iu,
+        date: /Date$/iu,
       },
     },
   },

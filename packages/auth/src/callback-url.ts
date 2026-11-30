@@ -1,4 +1,4 @@
-const ENCODED_SEPARATOR_OR_CONTROL = /%(?:0[0-9a-f]|1[0-9a-f]|2f|5c|7f)/i;
+const ENCODED_SEPARATOR_OR_CONTROL = /%(?:0[0-9a-f]|1[0-9a-f]|2f|5c|7f)/iu;
 const hasRawControl = (value: string) =>
   [...value].some((character) => {
     const code = character.charCodeAt(0);

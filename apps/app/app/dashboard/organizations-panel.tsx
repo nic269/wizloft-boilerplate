@@ -10,7 +10,8 @@ import {
   CardTitle,
   Input,
 } from "@repo/design-system";
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Organization = Awaited<
   ReturnType<typeof apiClient.organizations.list>
@@ -81,10 +82,10 @@ export function OrganizationsPanel() {
                 key={organization.id}
               >
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-sm">
+                  <p className="truncate text-sm font-medium">
                     {organization.name}
                   </p>
-                  <p className="truncate text-muted-foreground text-xs">
+                  <p className="text-muted-foreground truncate text-xs">
                     {organization.slug}
                   </p>
                 </div>

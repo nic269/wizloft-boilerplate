@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "dotenv -e ../../.env -- next dev --port 3001",
     "build": "dotenv -e ../../.env -- next build",
-    "start": "next start --port ${PORT:-3001}",
     "check-types": "tsc --noEmit",
+    "dev": "dotenv -e ../../.env -- next dev --port 3001",
+    "start": "next start --port ${PORT:-3001}",
     "test": "echo 'no web tests yet'",
-    "test:unit": "echo 'no web unit tests yet'",
-    "test:integration": "echo 'no web integration tests yet'"
+    "test:integration": "echo 'no web integration tests yet'",
+    "test:unit": "echo 'no web unit tests yet'"
   },
   "dependencies": {
     "@repo/config": "workspace:*",

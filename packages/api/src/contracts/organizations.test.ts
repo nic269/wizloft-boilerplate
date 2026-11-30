@@ -1,4 +1,5 @@
-import { type KnownPermission, PERMISSION_CATALOG } from "@repo/access-control";
+import type { KnownPermission } from "@repo/access-control";
+import { PERMISSION_CATALOG } from "@repo/access-control";
 import { describe, expect, expectTypeOf, it } from "vitest";
 import type { z } from "zod";
 import {

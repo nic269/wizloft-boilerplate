@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createInvitationMail } from "./invitation";
 import { InviteUserEmail } from "./templates";
 
-const LINE_BREAK_PATTERN = /[\r\n]/;
+const LINE_BREAK_PATTERN = /[\r\n]/u;
 
 describe("invitation mail", () => {
   it("uses the shared template and keeps a complete text fallback", () => {

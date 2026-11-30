@@ -10,7 +10,7 @@ export interface LogContext {
 }
 
 const REDACTED_KEY_PATTERN =
-  /(secret|token|password|passwd|authorization|cookie|credential|api[-_]?key|private[-_]?key|access[-_]?key)/i;
+  /(secret|token|password|passwd|authorization|cookie|credential|api[-_]?key|private[-_]?key|access[-_]?key)/iu;
 const MAX_REDACT_DEPTH = 6;
 
 const redactValue = (value: unknown, depth: number): unknown => {

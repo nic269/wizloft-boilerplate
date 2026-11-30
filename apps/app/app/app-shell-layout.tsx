@@ -54,7 +54,7 @@ export async function AppShellLayout({ children }: AppShellLayoutProps) {
       topbar={
         <div className="flex items-center gap-3">
           <div className="text-right text-sm">
-            <div className="font-medium text-foreground">
+            <div className="text-foreground font-medium">
               {session.user.name}
             </div>
             <div className="text-muted-foreground">{session.user.email}</div>

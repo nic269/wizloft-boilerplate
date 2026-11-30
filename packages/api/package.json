@@ -18,8 +18,8 @@
   "scripts": {
     "check-types": "tsc --noEmit",
     "test": "vitest run --exclude 'integration/**' --passWithNoTests",
-    "test:unit": "vitest run --exclude 'integration/**' --passWithNoTests",
-    "test:integration": "vitest run integration --passWithNoTests"
+    "test:integration": "vitest run integration --passWithNoTests",
+    "test:unit": "vitest run --exclude 'integration/**' --passWithNoTests"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

@@ -10,18 +10,16 @@ import {
 } from "node:fs/promises";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
+import type { GenerationReceipt } from "./generation-receipt.ts";
 import {
   digestGeneratedSource,
-  type GenerationReceipt,
   readSourceIdentity,
   stableSourceIdentity,
 } from "./generation-receipt.ts";
 import { applyProfile } from "./profile-application.ts";
 import { validateProfileOutput } from "./profile-output-validator.ts";
-import {
-  type ProfileInitManifest,
-  resolveProfile,
-} from "./profile-resolver.ts";
+import type { ProfileInitManifest } from "./profile-resolver.ts";
+import { resolveProfile } from "./profile-resolver.ts";
 import {
   assertNoSelectedSymlinks,
   sourcePathAllowed,
@@ -133,9 +131,9 @@ node_modules/*
 .venv/*
 `;
 const APP_SURFACES_PATTERN =
-  /export const appSurfaces: readonly string\[\] = \[[\s\S]*?\];/;
+  /export const appSurfaces: readonly string\[\] = \[[\s\S]*?\];/u;
 const TEMPLATE_CI_STEP_PATTERN =
-  /\n {6}- name: Validate templates\n {8}run: pnpm templates:validate\n/;
+  /\n {6}- name: Validate templates\n {8}run: pnpm templates:validate\n/u;
 const REMOVED_PACKAGE_SCRIPTS = new Set([
   "boilerplate:init",
   "profiles:verify",
@@ -148,8 +146,8 @@ const packageSlug = (value: string) => {
   const slug = value
     .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/[^a-z0-9]+/gu, "-")
+    .replace(/^-+|-+$/gu, "");
   if (!slug) {
     throw new Error("Project name must contain at least one letter or number.");
   }
@@ -314,7 +312,16 @@ const rewritePackage = async (target: string, slug: string) => {
   );
   packageJson.scripts["release:check"] =
     "pnpm check:ci && pnpm check-types && pnpm test && pnpm boundaries && pnpm build";
-  packageJson.scripts.postinstall = "node scripts/postinstall.mjs";
+  // The source scripts are already in the order Biome's package.json sort
+  // expects, so insert the new key before its first successor instead of
+  // appending it.
+  const scripts = Object.entries(packageJson.scripts);
+  const successor = scripts.findIndex(([name]) => name > "postinstall");
+  scripts.splice(successor === -1 ? scripts.length : successor, 0, [
+    "postinstall",
+    "node scripts/postinstall.mjs",
+  ]);
+  packageJson.scripts = Object.fromEntries(scripts);
   await writeFile(path, `${JSON.stringify(packageJson, null, 2)}\n`);
 };
 

@@ -2,7 +2,8 @@ import type { Dirent, Stats } from "node:fs";
 import { lstat, readdir, readFile, realpath } from "node:fs/promises";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import ts from "typescript";
-import { type BoundaryConfig, parseBoundaryConfig } from "./boundary-config.ts";
+import type { BoundaryConfig } from "./boundary-config.ts";
+import { parseBoundaryConfig } from "./boundary-config.ts";
 import { forbiddenImportRule } from "./forbidden-imports.ts";
 
 interface PackageManifest {

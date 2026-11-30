@@ -1,8 +1,9 @@
 import { createElement } from "react";
-import { type SendMailInput, sendMail } from "./send";
+import type { SendMailInput } from "./send";
+import { sendMail } from "./send";
 import { InviteUserEmail } from "./templates";
 
-const HEADER_LINE_BREAK_PATTERN = /[\r\n]+/g;
+const HEADER_LINE_BREAK_PATTERN = /[\r\n]+/gu;
 
 const sanitizeMailSubjectValue = (value: string) =>
   value.replace(HEADER_LINE_BREAK_PATTERN, " ").trim();

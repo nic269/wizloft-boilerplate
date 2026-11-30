@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  type ProfileInitManifest,
-  resolveProfile,
-} from "./profile-resolver.ts";
+import type { ProfileInitManifest } from "./profile-resolver.ts";
+import { resolveProfile } from "./profile-resolver.ts";
 
 const manifest: ProfileInitManifest = {
   defaultProfile: "saas",

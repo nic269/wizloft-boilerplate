@@ -16,13 +16,8 @@ import {
   CardTitle,
   Input,
 } from "@repo/design-system";
-import {
-  type FormEvent,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import type { FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 type Organization = Awaited<
   ReturnType<typeof apiClient.organizations.list>
@@ -190,7 +185,7 @@ export function AccessPanel() {
         <CardContent className="space-y-3">
           <select
             aria-label="Organization"
-            className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+            className="bg-background h-10 w-full rounded-md border px-3 text-sm"
             onChange={(event) => {
               setOrganizationId(event.target.value);
               loadAccess(event.target.value);
@@ -223,16 +218,16 @@ export function AccessPanel() {
                   key={member.id}
                 >
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-sm">
+                    <p className="truncate text-sm font-medium">
                       {member.user.name}
                     </p>
-                    <p className="truncate text-muted-foreground text-xs">
+                    <p className="text-muted-foreground truncate text-xs">
                       {member.user.email}
                     </p>
                   </div>
                   <select
                     aria-label={`Role for ${member.user.email}`}
-                    className="h-9 rounded-md border bg-background px-2 text-sm"
+                    className="bg-background h-9 rounded-md border px-2 text-sm"
                     onChange={(event) => {
                       updateMemberRole(member.id, event.target.value);
                     }}
@@ -262,7 +257,7 @@ export function AccessPanel() {
               {roles.map((role) => (
                 <li className="space-y-1 px-3 py-3" key={role.id}>
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-medium text-sm">{role.name}</p>
+                    <p className="text-sm font-medium">{role.name}</p>
                     <span className="text-muted-foreground text-xs">
                       {role._count.memberships} members
                     </span>
@@ -324,8 +319,8 @@ export function AccessPanel() {
                 key={log.id}
               >
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-sm">{log.action}</p>
-                  <p className="truncate text-muted-foreground text-xs">
+                  <p className="truncate text-sm font-medium">{log.action}</p>
+                  <p className="text-muted-foreground truncate text-xs">
                     {log.actor?.email ?? "System"}{" "}
                     {log.targetType ? `on ${log.targetType}` : ""}
                   </p>

@@ -10,8 +10,8 @@
   "scripts": {
     "check-types": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "test:unit": "vitest run --passWithNoTests",
-    "test:integration": "echo 'cms integration tests not configured'"
+    "test:integration": "echo 'cms integration tests not configured'",
+    "test:unit": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@t3-oss/env-core": "^0.13.11",
