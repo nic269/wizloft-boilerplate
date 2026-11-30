@@ -62,10 +62,10 @@ const supported = new Set(
   [...colors, ...dimensions, ...shadows].map((name) => `--${name}`)
 );
 const common = new Set([...dimensions, ...shadows].map((name) => `--${name}`));
-const forbiddenValue = /(?:url\s*\(|expression\s*\(|[{};])/i;
+const forbiddenValue = /(?:url\s*\(|expression\s*\(|[{};])/iu;
 
-const bareHsl = /^[-\d.]+\s+[-\d.]+%/;
-const tailwindImport = /^(["'])tailwindcss\1$/;
+const bareHsl = /^[-\d.]+\s+[-\d.]+%/u;
+const tailwindImport = /^(["'])tailwindcss\1$/u;
 
 function readDeclarations(rule, target) {
   rule.each((node) => {

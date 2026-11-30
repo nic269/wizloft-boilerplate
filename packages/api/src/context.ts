@@ -14,7 +14,7 @@ export interface ApiContext {
   requestId: string;
 }
 
-const REQUEST_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
+const REQUEST_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/u;
 
 export const sanitizeRequestId = (supplied?: string) =>
   supplied && REQUEST_ID_PATTERN.test(supplied)

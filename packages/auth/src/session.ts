@@ -1,6 +1,7 @@
 import { authFeatureConfig } from "@repo/config";
 import { prisma } from "@repo/database";
-import { type AuthSession, auth } from "./server";
+import type { AuthSession } from "./server";
+import { auth } from "./server";
 
 export type SessionUser = AuthSession["user"];
 export type ActiveAuthSession = AuthSession;

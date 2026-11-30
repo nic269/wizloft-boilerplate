@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "dotenv -e ../../.env -- next dev --port 3000",
     "build": "dotenv -e ../../.env -- next build",
-    "start": "next start --port ${PORT:-3000}",
     "check-types": "tsc --noEmit",
+    "dev": "dotenv -e ../../.env -- next dev --port 3000",
+    "start": "next start --port ${PORT:-3000}",
     "test": "echo 'no app tests yet'",
-    "test:unit": "echo 'no app unit tests yet'",
-    "test:integration": "echo 'no app integration tests yet'"
+    "test:integration": "echo 'no app integration tests yet'",
+    "test:unit": "echo 'no app unit tests yet'"
   },
   "dependencies": {
     "@repo/access-control": "workspace:*",

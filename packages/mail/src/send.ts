@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 import { writeDevOutboxMessage } from "./dev-outbox";
 import { keys } from "./keys";
 
-const HEADER_LINE_BREAK_PATTERN = /[\r\n]/;
+const HEADER_LINE_BREAK_PATTERN = /[\r\n]/u;
 
 export interface SendMailInput {
   from?: string;

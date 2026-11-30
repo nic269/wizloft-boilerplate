@@ -14,7 +14,7 @@ export default async function ResetPasswordPage({
   const { token } = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
+    <main className="bg-muted/30 flex min-h-screen items-center justify-center p-4">
       <ResetPasswordForm token={token ?? ""} />
     </main>
   );

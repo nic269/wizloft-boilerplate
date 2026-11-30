@@ -11,7 +11,7 @@ import {
 import { buildTenantObjectKey, sanitizeObjectKeySegment } from "./provider";
 import { isS3StorageConfigured } from "./providers/s3";
 
-const ORGANIZATION_OBJECT_KEY_PATTERN = /^org\/org\/[a-f0-9-]+-debug.csv$/;
+const ORGANIZATION_OBJECT_KEY_PATTERN = /^org\/org\/[a-f0-9-]+-debug.csv$/u;
 
 describe("storage provider", () => {
   beforeEach(() => {

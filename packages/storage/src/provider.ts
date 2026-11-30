@@ -57,9 +57,9 @@ export interface StorageProvider {
 export const sanitizeObjectKeySegment = (value: string) =>
   value
     .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zA-Z0-9._-]+/g, "-")
-    .replace(/^[.-]+|[.-]+$/g, "")
+    .replace(/[\u0300-\u036f]/gu, "")
+    .replace(/[^a-zA-Z0-9._-]+/gu, "-")
+    .replace(/^[.-]+|[.-]+$/gu, "")
     .slice(0, 120) || "file";
 
 export const buildTenantObjectKey = (input: {

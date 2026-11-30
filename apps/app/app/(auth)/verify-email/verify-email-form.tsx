@@ -104,17 +104,17 @@ const TokenVerificationPanel = ({
     <VerificationCard>
       <div className="space-y-4">
         {isPending ? (
-          <p className="rounded-md border border-border bg-muted px-3 py-2 text-muted-foreground text-sm">
+          <p className="border-border bg-muted text-muted-foreground rounded-md border px-3 py-2 text-sm">
             Verifying your email...
           </p>
         ) : null}
         {verified ? (
-          <p className="rounded-md border border-border bg-muted px-3 py-2 text-muted-foreground text-sm">
+          <p className="border-border bg-muted text-muted-foreground rounded-md border px-3 py-2 text-sm">
             Your email has been verified.
           </p>
         ) : null}
         {error ? (
-          <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive text-sm">
+          <p className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border px-3 py-2 text-sm">
             {error}
           </p>
         ) : null}
@@ -182,12 +182,12 @@ const ResendVerificationPanel = ({
           type="email"
         />
         {sentEmail ? (
-          <p className="rounded-md border border-border bg-muted px-3 py-2 text-muted-foreground text-sm">
+          <p className="border-border bg-muted text-muted-foreground rounded-md border px-3 py-2 text-sm">
             A verification link has been sent to {sentEmail}.
           </p>
         ) : null}
         {error ? (
-          <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive text-sm">
+          <p className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border px-3 py-2 text-sm">
             {error}
           </p>
         ) : null}
@@ -198,9 +198,9 @@ const ResendVerificationPanel = ({
         >
           {isPending ? "Sending..." : "Send verification link"}
         </Button>
-        <p className="text-center text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-center text-sm">
           <Link
-            className="font-medium text-primary hover:underline"
+            className="text-primary font-medium hover:underline"
             href="/sign-in"
           >
             Back to sign in

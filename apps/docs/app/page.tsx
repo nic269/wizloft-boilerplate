@@ -101,7 +101,7 @@ export default function DocsPage() {
               <CardDescription>{step.body}</CardDescription>
             </CardHeader>
             <CardContent>
-              <code className="block rounded-md border border-border bg-muted p-3 text-muted-foreground text-xs leading-5">
+              <code className="border-border bg-muted text-muted-foreground block rounded-md border p-3 text-xs leading-5">
                 {step.command}
               </code>
             </CardContent>
@@ -115,10 +115,10 @@ export default function DocsPage() {
               <CardTitle>{section.title}</CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2 text-muted-foreground text-sm">
+              <ul className="text-muted-foreground space-y-2 text-sm">
                 {section.points.map((point) => (
                   <li className="flex gap-2" key={point}>
-                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <ArrowRight className="text-primary mt-0.5 h-4 w-4 shrink-0" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -129,10 +129,10 @@ export default function DocsPage() {
       </section>
       <section className="space-y-4">
         <div>
-          <h2 className="font-semibold text-xl tracking-normal">
+          <h2 className="text-xl font-semibold tracking-normal">
             Template Tracks
           </h2>
-          <p className="mt-1 text-muted-foreground text-sm">
+          <p className="text-muted-foreground mt-1 text-sm">
             Templates describe product-specific add-ons that can reuse core
             without pulling domain code into the base boilerplate.
           </p>
@@ -140,14 +140,14 @@ export default function DocsPage() {
         <div className="grid gap-3 md:grid-cols-2">
           {templateTracks.map((template) => (
             <div
-              className="rounded-md border border-border bg-card p-4"
+              className="border-border bg-card rounded-md border p-4"
               key={template.slug}
             >
-              <p className="font-mono text-muted-foreground text-xs">
+              <p className="text-muted-foreground font-mono text-xs">
                 {template.path}
               </p>
               <h3 className="mt-2 font-semibold">{template.name}</h3>
-              <p className="mt-1 text-muted-foreground text-sm">
+              <p className="text-muted-foreground mt-1 text-sm">
                 {template.summary}
               </p>
               <p className="mt-3 text-sm">{template.useWhen}</p>

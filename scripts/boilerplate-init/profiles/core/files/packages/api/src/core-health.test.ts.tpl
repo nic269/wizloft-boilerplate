@@ -20,6 +20,8 @@ vi.mock("@repo/mail", () => ({
 describe("core API", () => {
   it("exposes health and omits SaaS product routes", async () => {
     expect((await createApiApp().request("/health")).status).toBe(200);
-    expect((await createApiApp().request("/api/organizations")).status).toBe(404);
+    expect((await createApiApp().request("/api/organizations")).status).toBe(
+      404
+    );
   });
 });

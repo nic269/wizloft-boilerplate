@@ -6,7 +6,9 @@ describe("identity persistence", () => {
   const createdUserIds: string[] = [];
 
   afterAll(async () => {
-    await prisma.session.deleteMany({ where: { userId: { in: createdUserIds } } });
+    await prisma.session.deleteMany({
+      where: { userId: { in: createdUserIds } },
+    });
     await prisma.user.deleteMany({ where: { id: { in: createdUserIds } } });
     await prisma.$disconnect();
   });

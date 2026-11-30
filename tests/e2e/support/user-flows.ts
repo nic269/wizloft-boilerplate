@@ -1,12 +1,13 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { expect, type Page, type TestInfo } from "@playwright/test";
+import type { Page, TestInfo } from "@playwright/test";
+import { expect } from "@playwright/test";
 
-export const DASHBOARD_URL_PATTERN = /\/dashboard$/;
+export const DASHBOARD_URL_PATTERN = /\/dashboard$/u;
 export const E2E_PASSWORD = "Password123!";
 const VERIFICATION_SUBJECT_PREFIX = "Verify your ";
-const VERIFICATION_URL_PATTERN = /\/verify-email\?/;
-const WEB_URL_PATTERN = /https?:\/\/\S+/;
+const VERIFICATION_URL_PATTERN = /\/verify-email\?/u;
+const WEB_URL_PATTERN = /https?:\/\/\S+/u;
 const outboxDirectory = resolve(
   "apps/api",
   process.env.MAIL_OUTBOX_DIR ?? ".data/mail"

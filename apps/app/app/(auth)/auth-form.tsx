@@ -141,7 +141,7 @@ export const AuthForm = ({
             type="password"
           />
           {error ? (
-            <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive text-sm">
+            <p className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border px-3 py-2 text-sm">
               {error}
             </p>
           ) : null}
@@ -149,19 +149,19 @@ export const AuthForm = ({
             {isPending ? "Please wait..." : text.submit}
           </Button>
           {mode === "sign-in" && authFeatureConfig.passwordReset ? (
-            <p className="text-center text-muted-foreground text-sm">
+            <p className="text-muted-foreground text-center text-sm">
               <Link
-                className="font-medium text-primary hover:underline"
+                className="text-primary font-medium hover:underline"
                 href="/forgot-password"
               >
                 Forgot password?
               </Link>
             </p>
           ) : null}
-          <p className="text-center text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-center text-sm">
             {text.switchLabel}{" "}
             <Link
-              className="font-medium text-primary hover:underline"
+              className="text-primary font-medium hover:underline"
               href={`${text.switchHref}?callbackUrl=${encodeURIComponent(callbackUrl)}`}
             >
               {text.switchText}

@@ -1,8 +1,5 @@
-import {
-  type AuthFeatureConfig,
-  appConfig,
-  authFeatureConfig,
-} from "@repo/config";
+import type { AuthFeatureConfig } from "@repo/config";
+import { appConfig, authFeatureConfig } from "@repo/config";
 import { prisma } from "@repo/database";
 import { PasswordResetEmail, sendMail, VerificationEmail } from "@repo/mail";
 import type { BetterAuthOptions, User } from "better-auth";

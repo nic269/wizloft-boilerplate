@@ -22,16 +22,16 @@ export const AppShell = ({
   topbar?: ReactNode;
   className?: string;
 }) => (
-  <div className={cn("min-h-screen bg-background text-foreground", className)}>
+  <div className={cn("bg-background text-foreground min-h-screen", className)}>
     <div className="grid min-h-screen md:grid-cols-[260px_1fr]">
-      <aside className="hidden border-border border-r bg-muted/30 md:block">
-        <div className="flex h-16 items-center border-border border-b px-6 font-semibold text-sm">
+      <aside className="border-border bg-muted/30 hidden border-r md:block">
+        <div className="border-border flex h-16 items-center border-b px-6 text-sm font-semibold">
           {brand}
         </div>
         <nav className="space-y-1 p-3">
           {navItems?.map((item) => (
             <a
-              className="flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm hover:bg-muted hover:text-foreground"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground flex items-center gap-2 rounded-md px-3 py-2 text-sm"
               href={item.href}
               key={item.href}
             >
@@ -43,7 +43,7 @@ export const AppShell = ({
         {sidebar}
       </aside>
       <main>
-        <header className="flex h-16 items-center justify-between border-border border-b px-4 md:px-8">
+        <header className="border-border flex h-16 items-center justify-between border-b px-4 md:px-8">
           {topbar}
         </header>
         <div className="p-4 md:p-8">{children}</div>

@@ -31,7 +31,9 @@ export async function AppShellLayout({ children }: { children: ReactNode }) {
       topbar={
         <div className="flex items-center gap-3">
           <div className="text-right text-sm">
-            <div className="font-medium text-foreground">{session.user.name}</div>
+            <div className="text-foreground font-medium">
+              {session.user.name}
+            </div>
             <div className="text-muted-foreground">{session.user.email}</div>
           </div>
           <SignOutButton />

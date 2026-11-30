@@ -10,10 +10,15 @@ export const getStatusPayload = () =>
 
 export const getHealthPayload = () => ({ ok: true }) as const;
 
-const withRequirement = <TStatus extends {
-  configured: boolean;
-  state: "configured" | "disabled" | "misconfigured";
-}>(status: TStatus, required: boolean) => ({
+const withRequirement = <
+  TStatus extends {
+    configured: boolean;
+    state: "configured" | "disabled" | "misconfigured";
+  },
+>(
+  status: TStatus,
+  required: boolean
+) => ({
   ...status,
   healthy:
     status.state === "configured" || (status.state === "disabled" && !required),
@@ -33,7 +38,9 @@ export const assertApiProviderConfiguration = () => {
     .filter(([, provider]) => !provider.healthy)
     .map(([name]) => name);
   if (process.env.NODE_ENV === "production" && unhealthy.length > 0) {
-    throw new Error(`Required providers are not ready: ${unhealthy.join(", ")}.`);
+    throw new Error(
+      `Required providers are not ready: ${unhealthy.join(", ")}.`
+    );
   }
 };
 

@@ -12,16 +12,16 @@
   "scripts": {
     "build": "dotenv -e ../../.env -- prisma generate",
     "check-types": "tsc --noEmit",
-    "generate": "dotenv -e ../../.env -- prisma generate",
-    "db:push": "dotenv -e ../../.env -- prisma db push",
-    "db:migrate:dev": "dotenv -e ../../.env -- prisma migrate dev",
     "db:migrate:deploy": "dotenv -e ../../.env -- prisma migrate deploy",
+    "db:migrate:dev": "dotenv -e ../../.env -- prisma migrate dev",
     "db:migrate:status": "dotenv -e ../../.env -- prisma migrate status",
+    "db:push": "dotenv -e ../../.env -- prisma db push",
     "db:seed": "dotenv -e ../../.env -- tsx src/seed.ts",
     "db:studio": "dotenv -e ../../.env -- prisma studio",
+    "generate": "dotenv -e ../../.env -- prisma generate",
     "test": "vitest run --passWithNoTests",
-    "test:unit": "vitest run --passWithNoTests",
-    "test:integration": "echo 'database integration tests require a test database'"
+    "test:integration": "echo 'database integration tests require a test database'",
+    "test:unit": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
+    "dotenv": "^17.4.2",
     "prisma": "^7.10.1",
     "tsx": "^4.23.0",
     "typescript": "^6.0.3",

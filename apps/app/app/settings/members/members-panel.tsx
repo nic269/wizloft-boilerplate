@@ -10,7 +10,8 @@ import {
   CardTitle,
   Input,
 } from "@repo/design-system";
-import { type FormEvent, useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Organization = Awaited<
   ReturnType<typeof apiClient.organizations.list>
@@ -119,7 +120,7 @@ export function MembersPanel() {
         <CardContent className="space-y-3">
           <select
             aria-label="Organization"
-            className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+            className="bg-background h-10 w-full rounded-md border px-3 text-sm"
             onChange={(event) => {
               setOrganizationId(event.target.value);
               loadInvitations(event.target.value);
@@ -146,7 +147,7 @@ export function MembersPanel() {
           </form>
           {acceptUrl ? (
             <a
-              className="block break-all font-medium text-primary text-sm hover:underline"
+              className="text-primary block text-sm font-medium break-all hover:underline"
               href={acceptUrl}
             >
               {acceptUrl}
@@ -170,7 +171,7 @@ export function MembersPanel() {
                 key={invitation.id}
               >
                 <div className="min-w-0">
-                  <p className="truncate font-medium text-sm">
+                  <p className="truncate text-sm font-medium">
                     {invitation.email}
                   </p>
                   <p className="text-muted-foreground text-xs">

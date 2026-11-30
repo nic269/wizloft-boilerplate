@@ -48,8 +48,8 @@ vi.mock("@repo/auth/organizations", () => ({
     value
       .trim()
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, ""),
+      .replace(/[^a-z0-9]+/gu, "-")
+      .replace(/^-+|-+$/gu, ""),
 }));
 vi.mock("@repo/auth/invitations", () => ({
   acceptInvitation: vi.fn(),
@@ -536,26 +536,29 @@ describe("api app", () => {
       method: "POST",
       path: "/api/invitations/accept",
     },
-  ])("returns 404 for disabled invitation route $method $path", async (request) => {
-    (
-      authFeatureConfig as { organizationInvitations: boolean }
-    ).organizationInvitations = false;
+  ])(
+    "returns 404 for disabled invitation route $method $path",
+    async (request) => {
+      (
+        authFeatureConfig as { organizationInvitations: boolean }
+      ).organizationInvitations = false;
 
-    const response = await createApiApp().request(request.path, {
-      ...(request.body ? { body: request.body } : {}),
-      headers: { "content-type": "application/json" },
-      method: request.method,
-    });
+      const response = await createApiApp().request(request.path, {
+        ...(request.body ? { body: request.body } : {}),
+        headers: { "content-type": "application/json" },
+        method: request.method,
+      });
 
-    expect(response.status).toBe(404);
-    expect(await response.json()).toMatchObject({
-      error: {
-        code: "NOT_FOUND",
-        message: "Organization invitations are not available.",
-      },
-    });
-    expect(getCurrentSession).not.toHaveBeenCalled();
-  });
+      expect(response.status).toBe(404);
+      expect(await response.json()).toMatchObject({
+        error: {
+          code: "NOT_FOUND",
+          message: "Organization invitations are not available.",
+        },
+      });
+      expect(getCurrentSession).not.toHaveBeenCalled();
+    }
+  );
 
   it("creates and delivers an invitation for an authorized owner", async () => {
     vi.mocked(getCurrentSession).mockResolvedValue({

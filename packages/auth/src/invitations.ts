@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { prisma, syncSystemRoles } from "@repo/database";
-import { cursorDate, decodeCursor, type PageInput, toPage } from "./pagination";
+import type { PageInput } from "./pagination";
+import { cursorDate, decodeCursor, toPage } from "./pagination";
 
 export type InvitationErrorCode =
   | "INVITATION_NOT_FOUND"

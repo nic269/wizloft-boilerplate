@@ -115,34 +115,37 @@ describe("generation receipt", () => {
       metadataState: "unavailable",
       tree: null,
     },
-  ])("rejects contradictory source metadata: $metadataState", async (source) => {
-    const schema = JSON.parse(
-      await readFile(
-        join(import.meta.dirname, "generation-receipt.schema.json"),
-        "utf8"
-      )
-    );
-    const validate = new Ajv2020({ strict: true }).compile(schema);
-    const receipt = {
-      generatedAt: "2026-09-05T00:00:00.000Z",
-      generation: {
-        installRequested: false,
-        validationRequested: false,
-      },
-      generator: { name: "wizloft-boilerplate-init", version: "0.1.0" },
-      schemaVersion: 1,
-      selection: { apps: ["app", "api"], profile: "core" },
-      snapshot: {
-        algorithm: "sha256",
-        digest: "a".repeat(64),
-        fileCount: 1,
-        format: "path-content-v1",
-        scope: "generated-source-before-install",
-      },
-      source,
-      toolchain: { nodeRange: ">=24", packageManager: "pnpm@11.23.0" },
-    };
+  ])(
+    "rejects contradictory source metadata: $metadataState",
+    async (source) => {
+      const schema = JSON.parse(
+        await readFile(
+          join(import.meta.dirname, "generation-receipt.schema.json"),
+          "utf8"
+        )
+      );
+      const validate = new Ajv2020({ strict: true }).compile(schema);
+      const receipt = {
+        generatedAt: "2026-09-05T00:00:00.000Z",
+        generation: {
+          installRequested: false,
+          validationRequested: false,
+        },
+        generator: { name: "wizloft-boilerplate-init", version: "0.1.0" },
+        schemaVersion: 1,
+        selection: { apps: ["app", "api"], profile: "core" },
+        snapshot: {
+          algorithm: "sha256",
+          digest: "a".repeat(64),
+          fileCount: 1,
+          format: "path-content-v1",
+          scope: "generated-source-before-install",
+        },
+        source,
+        toolchain: { nodeRange: ">=24", packageManager: "pnpm@11.23.0" },
+      };
 
-    expect(validate(receipt)).toBe(false);
-  });
+      expect(validate(receipt)).toBe(false);
+    }
+  );
 });

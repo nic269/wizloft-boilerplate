@@ -36,7 +36,7 @@ export default async function DashboardPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <a className="font-medium text-blue-600 text-sm" href="/status">
+              <a className="text-sm font-medium text-blue-600" href="/status">
                 Check status
               </a>
             </CardContent>
@@ -48,7 +48,7 @@ export default async function DashboardPage() {
                 Mail, storage, jobs, billing, analytics, and docs are optional.
               </CardDescription>
             </CardHeader>
-            <CardContent className="font-semibold text-2xl">
+            <CardContent className="text-2xl font-semibold">
               Graceful
             </CardContent>
           </Card>

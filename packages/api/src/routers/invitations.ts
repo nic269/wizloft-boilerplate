@@ -1,8 +1,5 @@
-import {
-  acceptInvitation,
-  InvitationError,
-  type InvitationErrorCode,
-} from "@repo/auth/invitations";
+import type { InvitationErrorCode } from "@repo/auth/invitations";
+import { acceptInvitation, InvitationError } from "@repo/auth/invitations";
 import { getCurrentSession } from "@repo/auth/session";
 import { ApiError } from "../errors";
 import { requireOrganizationInvitationsEnabled } from "../feature-guards";

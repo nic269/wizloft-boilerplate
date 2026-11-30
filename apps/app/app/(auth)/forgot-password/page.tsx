@@ -8,7 +8,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/30 p-4">
+    <main className="bg-muted/30 flex min-h-screen items-center justify-center p-4">
       <ForgotPasswordForm />
     </main>
   );

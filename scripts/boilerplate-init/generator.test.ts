@@ -15,7 +15,7 @@ import { assertTarget, generateProject, loadManifest } from "./generator.ts";
 const sourceRoot = resolve(import.meta.dirname, "../..");
 const temporaryRoots: string[] = [];
 const INVALID_MANIFEST_ERROR =
-  /Invalid init manifest:.*additional properties.*requiredApps.*array.*profiles.*duplicate/;
+  /Invalid init manifest:.*additional properties.*requiredApps.*array.*profiles.*duplicate/u;
 const SHA256_PATTERN = /^[0-9a-f]{64}$/u;
 
 const createManifestFixture = async (value: unknown) => {

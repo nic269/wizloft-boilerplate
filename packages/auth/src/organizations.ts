@@ -5,9 +5,9 @@ export const normalizeOrganizationSlug = (value: string) =>
     .trim()
     .toLowerCase()
     .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/[\u0300-\u036f]/gu, "")
+    .replace(/[^a-z0-9]+/gu, "-")
+    .replace(/^-+|-+$/gu, "");
 
 export const listOrganizationsForUser = (userId: string) =>
   prisma.organization.findMany({

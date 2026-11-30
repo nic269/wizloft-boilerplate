@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { requestContext, sanitizeRequestId } from "./context";
 
 const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u;
 
 const loggerMocks = vi.hoisted(() => ({
   createLogger: vi.fn(),
@@ -54,23 +54,22 @@ describe("API request context", () => {
     });
   });
 
-  it.each([
-    "contains spaces",
-    "üñïcode",
-    "x".repeat(129),
-  ])("replaces unsafe caller request ID %s", async (supplied) => {
-    const response = await createTestApp().request("/ok", {
-      headers: { "x-request-id": supplied },
-    });
-    const requestId = response.headers.get("x-request-id");
+  it.each(["contains spaces", "üñïcode", "x".repeat(129)])(
+    "replaces unsafe caller request ID %s",
+    async (supplied) => {
+      const response = await createTestApp().request("/ok", {
+        headers: { "x-request-id": supplied },
+      });
+      const requestId = response.headers.get("x-request-id");
 
-    expect(requestId).toMatch(UUID_PATTERN);
-    expect(requestId).not.toBe(supplied);
-    expect(loggerMocks.createLogger).toHaveBeenCalledWith({
-      requestId,
-      route: "/ok",
-    });
-  });
+      expect(requestId).toMatch(UUID_PATTERN);
+      expect(requestId).not.toBe(supplied);
+      expect(loggerMocks.createLogger).toHaveBeenCalledWith({
+        requestId,
+        route: "/ok",
+      });
+    }
+  );
 
   it("logs one completion event with the final error status", async () => {
     const response = await createTestApp().request("/error");

@@ -79,12 +79,12 @@ export const ResetPasswordForm = ({ token }: { token: string }) => {
               type="password"
             />
             {isComplete ? (
-              <p className="rounded-md border border-border bg-muted px-3 py-2 text-muted-foreground text-sm">
+              <p className="border-border bg-muted text-muted-foreground rounded-md border px-3 py-2 text-sm">
                 Your password has been updated.
               </p>
             ) : null}
             {error ? (
-              <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive text-sm">
+              <p className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border px-3 py-2 text-sm">
                 {error}
               </p>
             ) : null}
@@ -95,9 +95,9 @@ export const ResetPasswordForm = ({ token }: { token: string }) => {
             >
               {isPending ? "Updating..." : "Update password"}
             </Button>
-            <p className="text-center text-muted-foreground text-sm">
+            <p className="text-muted-foreground text-center text-sm">
               <Link
-                className="font-medium text-primary hover:underline"
+                className="text-primary font-medium hover:underline"
                 href="/sign-in"
               >
                 Sign in
@@ -106,7 +106,7 @@ export const ResetPasswordForm = ({ token }: { token: string }) => {
           </form>
         ) : (
           <div className="space-y-4">
-            <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-destructive text-sm">
+            <p className="border-destructive/30 bg-destructive/10 text-destructive rounded-md border px-3 py-2 text-sm">
               This reset link is missing a token.
             </p>
             <Link

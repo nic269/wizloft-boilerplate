@@ -64,13 +64,13 @@ export function InviteAcceptance({ token }: { token: string }) {
         {needsAuth ? (
           <div className="flex gap-3 text-sm">
             <Link
-              className="font-medium text-primary hover:underline"
+              className="text-primary font-medium hover:underline"
               href={`/sign-in?callbackUrl=${callbackUrl}`}
             >
               Sign in
             </Link>
             <Link
-              className="font-medium text-primary hover:underline"
+              className="text-primary font-medium hover:underline"
               href={`/sign-up?callbackUrl=${callbackUrl}`}
             >
               Create account

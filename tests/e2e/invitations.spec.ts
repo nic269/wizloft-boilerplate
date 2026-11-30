@@ -8,8 +8,8 @@ import {
   signUp,
 } from "./support/user-flows";
 
-const INVITE_URL_PATTERN = /\/invite\//;
-const VERIFY_EMAIL_URL_PATTERN = /\/verify-email\?/;
+const INVITE_URL_PATTERN = /\/invite\//u;
+const VERIFY_EMAIL_URL_PATTERN = /\/verify-email\?/u;
 
 test("owner can invite a member who signs up and accepts access", async ({
   browser,
