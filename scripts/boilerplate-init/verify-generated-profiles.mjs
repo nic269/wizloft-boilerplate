@@ -147,7 +147,7 @@ const runDocsSmoke = async (target) => {
   const generatedEnvironment = parseEnv(
     await readFile(join(target, ".env"), "utf8")
   );
-  const child = spawn("corepack", ["pnpm", "--filter", "@repo/docs", "start"], {
+  const child = spawn("pnpm", ["--filter", "@repo/docs", "start"], {
     cwd: target,
     env: { ...process.env, ...generatedEnvironment, PORT: String(port) },
     stdio: "inherit",
@@ -196,15 +196,15 @@ const runDocsSmoke = async (target) => {
 
 const commandSet = runtime
   ? [
-      ["corepack", "pnpm", "release:check"],
-      ["corepack", "pnpm", "test:e2e:db"],
-      ["corepack", "pnpm", "docker:validate"],
+      ["pnpm", "release:check"],
+      ["pnpm", "test:e2e:db"],
+      ["pnpm", "docker:validate"],
     ]
   : [
-      ["corepack", "pnpm", "check:ci"],
-      ["corepack", "pnpm", "check-types"],
-      ["corepack", "pnpm", "boundaries"],
-      ["corepack", "pnpm", "build"],
+      ["pnpm", "check:ci"],
+      ["pnpm", "check-types"],
+      ["pnpm", "boundaries"],
+      ["pnpm", "build"],
     ];
 const report = {
   cases: [],
@@ -212,7 +212,7 @@ const report = {
   finishedAt: null,
   keep,
   node: process.version,
-  pnpm: spawnSync("corepack", ["pnpm", "--version"], {
+  pnpm: spawnSync("pnpm", ["--version"], {
     encoding: "utf8",
   }).stdout.trim(),
   root,

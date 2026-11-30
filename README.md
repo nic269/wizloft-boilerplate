@@ -4,7 +4,7 @@ A reusable monorepo starter for Anh Nguyen's future SaaS, education, internal to
 
 ## Stack
 
-- pnpm 11.23 via Corepack, Node.js 24 LTS, Turborepo
+- pnpm 11.23 (pinned in `packageManager`), Node.js 24 LTS, Turborepo
 - TypeScript strict and Ultracite-on-Biome linting
 - Next.js App Router for app/web/docs
 - Hono API service with contract-first oRPC and generated OpenAPI
@@ -75,8 +75,8 @@ pnpm templates:validate
 Create a clean project without the source repo's Harness and agent tooling:
 
 ```bash
-corepack pnpm boilerplate:init ../my-product --name "My Product" --validate
-corepack pnpm boilerplate:init ../my-core --profile core --validate
+pnpm boilerplate:init ../my-product --name "My Product" --validate
+pnpm boilerplate:init ../my-core --profile core --validate
 ```
 
 The default `saas` profile preserves the full app, web, API, email, and
@@ -88,15 +88,15 @@ contains a passive `boilerplate.receipt.json` with its selected profile,
 surfaces, source identity when Git metadata is available, and a deterministic
 pre-install source digest. Builds and runtime behavior never read the receipt.
 
-`--skip-install` removes the copied lockfile. Run `corepack pnpm install` in the
+`--skip-install` removes the copied lockfile. Run `pnpm install` in the
 generated project before using `--frozen-lockfile`.
 
 Maintainers can verify every supported profile/app combination in isolated,
 target-owned workspaces:
 
 ```bash
-corepack pnpm profiles:verify --full
-corepack pnpm profiles:verify --case core:app,api --runtime
+pnpm profiles:verify --full
+pnpm profiles:verify --case core:app,api --runtime
 ```
 
 The full mode installs, lints, typechecks, checks boundaries, and builds all 32
