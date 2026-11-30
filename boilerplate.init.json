@@ -61,9 +61,6 @@
         "helpers",
         "logger",
         "mail",
-        "observability",
-        "security",
-        "test",
         "typescript-config"
       ]
     }

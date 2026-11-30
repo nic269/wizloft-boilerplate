@@ -69,7 +69,7 @@ domain assumptions.
   cheap process check, while `/ready` verifies database connectivity and the
   providers required by enabled production features, returning `503 Service
   Unavailable` when the API should not receive traffic.
-- Optional mail, storage, jobs, billing, analytics, CMS, and observability
+- Optional mail, storage, jobs, billing, analytics, and CMS
   packages that degrade gracefully when disabled. Mail supports console,
   Resend, and SMTP delivery; storage supports local, memory, S3, and R2 private
   objects; jobs include a local ephemeral in-process provider with idempotency,

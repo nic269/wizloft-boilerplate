@@ -15,10 +15,10 @@
     "@react-email/components": "^1.0.12",
     "@repo/mail": "workspace:*",
     "react": "^19.2.7",
-    "react-email": "^6.11.4"
+    "react-email": "^6.11.16"
   },
   "devDependencies": {
-    "@react-email/ui": "^6.11.4",
+    "@react-email/ui": "^6.11.16",
     "@repo/typescript-config": "workspace:*",
     "@types/react": "^19.2.17",
     "typescript": "^6.0.3"

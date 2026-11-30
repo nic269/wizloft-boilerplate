@@ -15,6 +15,17 @@ describe("mail provider", () => {
 
   beforeEach(async () => {
     vi.unstubAllEnvs();
+    // Provider selection reads these; clear them so host or CI values (such
+    // as MAIL_PROVIDER=console) cannot change which provider a test sees.
+    for (const name of [
+      "MAIL_PROVIDER",
+      "RESEND_API_KEY",
+      "RESEND_FROM_EMAIL",
+      "SMTP_FROM_EMAIL",
+      "SMTP_URL",
+    ]) {
+      vi.stubEnv(name, "");
+    }
     outboxRoot = await mkdtemp(join(tmpdir(), "wizloft-mail-outbox-"));
     vi.stubEnv("MAIL_OUTBOX_DIR", outboxRoot);
   });

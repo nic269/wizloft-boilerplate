@@ -11,7 +11,7 @@ A reusable monorepo starter for Anh Nguyen's future SaaS, education, internal to
 - Better Auth with Prisma/PostgreSQL
 - Complete shadcn Base UI design-system package
 - Vitest and Playwright
-- Optional provider abstractions for mail, storage, jobs, billing, analytics, CMS, and observability
+- Optional provider abstractions for mail, storage, jobs, billing, analytics, and CMS
 
 ## Apps
 

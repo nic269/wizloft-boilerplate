@@ -13,14 +13,14 @@
     "test:integration": "echo 'api app integration tests live in @repo/api'"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.4",
-    "@prisma/adapter-pg": "^7.8.0",
-    "@prisma/client": "^7.8.0",
+    "@hono/node-server": "^2.1.11",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "@repo/api": "workspace:*",
     "@repo/auth": "workspace:*",
     "@repo/database": "workspace:*",
     "@t3-oss/env-core": "^0.13.11",
-    "hono": "^4.13.13",
+    "hono": "^4.13.21",
     "pg": "^8.22.0",
     "zod": "^4.6.7"
   },
