@@ -5,7 +5,7 @@ import {
   Input,
   LoadingState,
 } from "@repo/design-system";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
   parameters: {
@@ -18,9 +18,9 @@ export default meta;
 
 export const FormControls: StoryObj<typeof meta> = {
   render: () => (
-    <form className="w-[360px] space-y-3 rounded-md border border-border bg-background p-4">
+    <form className="border-border bg-background w-[360px] space-y-3 rounded-md border p-4">
       <label className="block space-y-1" htmlFor="storybook-invite-email">
-        <span className="font-medium text-sm">Email</span>
+        <span className="text-sm font-medium">Email</span>
         <Input
           id="storybook-invite-email"
           placeholder="teammate@example.com"

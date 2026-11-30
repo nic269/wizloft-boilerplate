@@ -10,7 +10,7 @@ import {
   Settings,
   Users,
 } from "@repo/design-system";
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 const meta = {
   parameters: {
@@ -44,7 +44,7 @@ export const ProductWorkspace: StoryObj<typeof meta> = {
       ]}
       topbar={
         <>
-          <p className="font-medium text-sm">Acme Workspace</p>
+          <p className="text-sm font-medium">Acme Workspace</p>
           <Button size="sm">Invite member</Button>
         </>
       }
@@ -59,7 +59,7 @@ export const ProductWorkspace: StoryObj<typeof meta> = {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="font-semibold text-3xl">{[12, 3, 48][index]}</p>
+              <p className="text-3xl font-semibold">{[12, 3, 48][index]}</p>
             </CardContent>
           </Card>
         ))}
