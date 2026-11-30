@@ -43,7 +43,7 @@ Core packages:
 - `@repo/mail`
 - `@repo/storage`
 - `@repo/jobs`
-- optional shells for billing, analytics, CMS, i18n, flags, observability, security, and test helpers.
+- optional shells for billing, analytics, CMS, i18n, and flags.
 
 Environment model:
 

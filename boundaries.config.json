@@ -21,7 +21,6 @@
       "@repo/jobs",
       "@repo/logger",
       "@repo/mail",
-      "@repo/security",
       "@repo/storage"
     ],
     "@repo/auth": [
@@ -42,10 +41,7 @@
     "@repo/jobs": [],
     "@repo/logger": [],
     "@repo/mail": ["@repo/logger"],
-    "@repo/observability": [],
-    "@repo/security": [],
     "@repo/storage": [],
-    "@repo/test": [],
     "@repo/typescript-config": []
   }
 }

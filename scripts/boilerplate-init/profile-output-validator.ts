@@ -17,7 +17,6 @@ const CORE_REPLACED_DIRECTORIES = new Set([
   "apps/storybook/src/forms-and-states.stories.tsx",
   "packages/api/src/contracts/base.ts",
   "packages/logger/src/index.ts",
-  "packages/test/src/index.ts",
   "tests/e2e/support/user-flows.ts",
 ]);
 const CORE_FORBIDDEN_CONTENT: Readonly<Record<string, string[]>> = {
@@ -32,7 +31,6 @@ const CORE_FORBIDDEN_CONTENT: Readonly<Record<string, string[]>> = {
   ],
   "packages/api/src/contracts/base.ts": ["INVITATION_"],
   "packages/logger/src/index.ts": ["organizationId"],
-  "packages/test/src/index.ts": ["mockOrganization"],
   "tests/e2e/support/user-flows.ts": ["createOrganization"],
 };
 const CORE_EXCLUDED_PATHS = [

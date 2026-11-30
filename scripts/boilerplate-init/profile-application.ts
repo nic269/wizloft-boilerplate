@@ -56,7 +56,6 @@ export const CORE_REMOVALS = [
   "packages/mail/src/invitation.tsx",
   "tests/e2e/invitations.spec.ts",
   "tests/e2e/organizations.spec.ts",
-  "packages/test/src/index.ts",
   "tests/e2e/support/user-flows.ts",
 ] as const;
 const CORE_ENV_PREFIXES = [
