@@ -101,7 +101,7 @@ managed ingress, and secret delivery still belong to the deployment platform.
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm audit --prod --audit-level critical
+pnpm audit --prod --audit-level high
 pnpm db:generate
 pnpm db:migrate:deploy
 pnpm templates:validate
